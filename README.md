@@ -2,6 +2,10 @@
 
 A no-build static website built with HTML, CSS, and JavaScript. The website is organized for Cloudflare Pages deployment, with its published files in `public/`.
 
+## Live website
+
+[Study Buddy](https://study-buddy-site.pages.dev/)
+
 ## Run locally
 
 Open `public/index.html` in a browser, or serve the `public/` directory with a local static file server. No package installation or build step is required.
@@ -16,18 +20,30 @@ To generate reliable concept questions from arbitrary notes, connect a secure ba
 
 The browser-only games include a term-and-definition matching round, multiple-choice HTML trivia with explanations and points, and HTML fill-in-the-blank questions with answer checking and restart controls. Questions and terms are based on the built-in sample HTML study guide. The games continue to use that sample content even when a student has added personal study material; the page identifies this clearly and does not claim to read or use those notes. No AI service is connected.
 
-## Deploy with Cloudflare Pages and GitHub
+## Deploy with Cloudflare Pages
 
-1. In the Cloudflare dashboard, go to **Workers & Pages** and create a **Pages** application using **Connect to Git**.
-2. Select this GitHub repository and authorize Cloudflare to read it.
-3. Set the production branch to `main`.
-4. Configure the build:
-   - **Build command:** leave empty (this is a static site with no build step).
-   - **Build output directory:** `public`.
-   - **Root directory:** `/` (the repository root).
-5. Save and deploy. Cloudflare Pages will deploy the site and automatically create deployments for later pushes to the connected branch.
+The static site is deployed to the Cloudflare Pages project `study-buddy-site`, with `main` as its production branch. The root `wrangler.jsonc` declares `./public` as the Pages output. The site was deployed directly using Wrangler; this Pages project is separate from the existing Cloudflare Worker, and no Git-connected build is configured.
 
-The root `wrangler.jsonc` records the Pages output directory and compatibility date for Wrangler-based local preview or deployment.
+To publish changes, authenticate Wrangler with `wrangler login` if needed, then run:
+
+```sh
+wrangler pages deploy public --project-name study-buddy-site --branch main
+```
+
+This is a Direct Upload project; pushing to GitHub does not automatically deploy it.
+
+## Testing and verification
+
+- Confirmed the production deployment with `wrangler pages deployment list --project-name study-buddy-site --json`; Cloudflare reported a production deployment on `main`.
+- Checked the live homepage, stylesheet, and JavaScript; each returned HTTP 200. The sample guide's `.html` URL redirects to `/sample-study-guide`, which returned HTTP 200.
+- Parsed the homepage markup and confirmed there were no duplicate IDs and all JavaScript ID selectors referred to existing elements. `git diff --check` passed.
+- Browser-based interaction testing of the practice exams and games was not performed as part of this deployment check.
+
+## AI assistance
+
+GitHub Copilot assisted with implementing and refining parts of the HTML, CSS, and JavaScript features; documenting the project; and troubleshooting and deploying the static site. The project author supplied the feature requirements and deployment decisions. AI assistance was used as a development tool, not as a service connected to the website. The author should review and understand the submitted code and verify the site against the course rubric.
+
+The website's practice exams and learning games use built-in sample HTML content or limited local wording checks. Study materials are not sent to an AI service, and AI tutoring is not connected.
 
 ## Future AI and document processing
 
