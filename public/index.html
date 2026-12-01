@@ -95,7 +95,7 @@
             <div class="feature-topline"><span class="feature-icon" aria-hidden="true">✓</span><span class="feature-number">01 / PRACTICE</span></div>
             <h3>Practice exams</h3>
             <p>Get comfortable with the material through practice questions and thoughtful explanations.</p>
-            <button class="feature-link" type="button" data-feature="exams">Explore exams <span aria-hidden="true">→</span></button>
+            <button class="feature-link" type="button" data-feature="exams">Create an exam <span aria-hidden="true">→</span></button>
             <div class="card-decoration exam-decoration" aria-hidden="true">A</div>
           </article>
           <article class="feature-card games-card">
@@ -115,6 +115,177 @@
         </div>
       </section>
 
+      <section class="exam-section page-width" id="practice-exams" aria-labelledby="exam-title" hidden>
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">YOUR NEXT STUDY SESSION</div>
+            <h2 id="exam-title">Practice exams</h2>
+          </div>
+          <button class="clear-button exam-close" id="close-exam" type="button">Close</button>
+        </div>
+
+        <div class="exam-card-panel" id="exam-setup">
+          <div class="exam-intro">
+            <span class="material-icon" aria-hidden="true">✓</span>
+            <div>
+              <h3>Choose how you’d like to practice</h3>
+              <p>Pick a question set, choose a pace, and answer one question at a time.</p>
+            </div>
+          </div>
+          <div class="exam-settings">
+            <fieldset>
+              <legend>How many questions?</legend>
+              <label class="choice-label"><input type="radio" name="question-count" value="5" checked> 5 questions</label>
+              <label class="choice-label"><input type="radio" name="question-count" value="10"> Up to 10 questions</label>
+            </fieldset>
+            <fieldset>
+              <legend>Choose your pace</legend>
+              <label class="choice-label"><input type="radio" name="exam-timing" value="untimed" checked> Untimed</label>
+              <label class="choice-label"><input type="radio" name="exam-timing" value="timed"> Timed · 2 minutes per question</label>
+            </fieldset>
+          </div>
+          <p class="exam-note" id="exam-source-note"></p>
+          <div class="exam-actions">
+            <button class="primary-button" id="start-notes-exam" type="button">Build from my notes <span aria-hidden="true">→</span></button>
+            <button class="secondary-button" id="start-sample-exam" type="button">Try the sample HTML exam</button>
+          </div>
+          <p class="exam-error" id="exam-error" role="status"></p>
+        </div>
+
+        <div class="exam-card-panel" id="exam-question-panel" hidden>
+          <div class="exam-progress">
+            <span id="question-count-label"></span>
+            <span class="exam-timer" id="exam-timer" hidden aria-live="polite"></span>
+          </div>
+          <div class="exam-progress-track" aria-hidden="true"><span id="exam-progress-fill"></span></div>
+          <div class="question-content" id="question-content" aria-live="polite"></div>
+          <fieldset class="answer-options" id="answer-options">
+            <legend class="visually-hidden">Choose one answer</legend>
+          </fieldset>
+          <p class="exam-error" id="answer-error" role="status"></p>
+          <div class="exam-actions exam-question-actions">
+            <button class="primary-button" id="next-question" type="button" disabled>Check answer <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+
+        <div class="exam-card-panel" id="exam-results" hidden>
+          <div class="results-heading">
+            <span class="material-icon" aria-hidden="true">✦</span>
+            <div>
+              <div class="eyebrow">EXAM COMPLETE</div>
+              <h3 id="results-title">Nice work showing up.</h3>
+            </div>
+          </div>
+          <p class="results-score" id="results-score"></p>
+          <p class="results-message" id="results-message"></p>
+          <div class="answer-review" id="answer-review"></div>
+          <div class="exam-actions">
+            <button class="primary-button" id="retake-exam" type="button">Retake this exam <span aria-hidden="true">↻</span></button>
+            <button class="secondary-button" id="new-exam" type="button">Choose another exam</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="games-section page-width" id="learning-games" aria-labelledby="games-title" hidden>
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">A LITTLE PRACTICE, A LITTLE PLAY</div>
+            <h2 id="games-title">Learning games</h2>
+          </div>
+          <button class="clear-button exam-close" id="close-games" type="button">Close</button>
+        </div>
+
+        <div class="games-card-panel">
+          <div class="games-intro">
+            <span class="material-icon" aria-hidden="true">✳</span>
+            <div>
+              <h3 id="games-source-title"></h3>
+              <p id="games-source-description"></p>
+            </div>
+          </div>
+          <nav class="game-tabs" aria-label="Choose a learning game">
+            <button class="game-tab active" type="button" data-game-tab="matching" aria-pressed="true">Matching game</button>
+            <button class="game-tab" type="button" data-game-tab="trivia" aria-pressed="false">Study trivia</button>
+            <button class="game-tab" type="button" data-game-tab="blanks" aria-pressed="false">Fill in the blank</button>
+          </nav>
+
+          <section class="game-panel" id="matching-game" aria-labelledby="matching-title">
+            <div class="game-panel-heading">
+              <div>
+                <div class="eyebrow">MAKE THE CONNECTION</div>
+                <h3 id="matching-title">Match each term to its definition</h3>
+              </div>
+              <p class="game-score" id="matching-score" aria-live="polite"></p>
+            </div>
+            <p class="game-instructions" id="matching-instructions">Choose a term, then choose its matching definition.</p>
+            <div class="matching-columns">
+              <div>
+                <h4>Terms</h4>
+                <div class="matching-list" id="matching-terms"></div>
+              </div>
+              <div>
+                <h4>Definitions</h4>
+                <div class="matching-list" id="matching-definitions"></div>
+              </div>
+            </div>
+            <p class="game-feedback" id="matching-feedback" role="status" aria-live="polite"></p>
+            <div class="game-actions">
+              <button class="primary-button" id="restart-matching" type="button">Play again <span aria-hidden="true">↻</span></button>
+            </div>
+          </section>
+
+          <section class="game-panel" id="trivia-game" aria-labelledby="trivia-title" hidden>
+            <div class="game-panel-heading">
+              <div>
+                <div class="eyebrow">QUICK KNOWLEDGE CHECK</div>
+                <h3 id="trivia-title">Study trivia</h3>
+              </div>
+              <p class="game-score" id="trivia-score" aria-live="polite"></p>
+            </div>
+            <div class="game-progress">
+              <span id="trivia-count"></span>
+              <span class="game-progress-track" aria-hidden="true"><span id="trivia-progress-fill"></span></span>
+            </div>
+            <h4 class="game-question" id="trivia-question"></h4>
+            <div class="trivia-options" id="trivia-options"></div>
+            <div class="game-explanation" id="trivia-explanation" role="status" aria-live="polite" hidden></div>
+            <div class="game-actions">
+              <button class="primary-button" id="trivia-next" type="button" hidden>Next question <span aria-hidden="true">→</span></button>
+              <button class="primary-button" id="trivia-restart" type="button" hidden>Play again <span aria-hidden="true">↻</span></button>
+            </div>
+            <div class="game-finish" id="trivia-finish" hidden></div>
+          </section>
+
+          <section class="game-panel" id="blanks-game" aria-labelledby="blanks-title" hidden>
+            <div class="game-panel-heading">
+              <div>
+                <div class="eyebrow">FILL IN THE MISSING PIECE</div>
+                <h3 id="blanks-title">Fill in the blank</h3>
+              </div>
+              <p class="game-score" id="blanks-score" aria-live="polite"></p>
+            </div>
+            <div class="game-progress">
+              <span id="blanks-count"></span>
+              <span class="game-progress-track" aria-hidden="true"><span id="blanks-progress-fill"></span></span>
+            </div>
+            <p class="blank-sentence" id="blank-sentence"></p>
+            <form class="blank-form" id="blank-form">
+              <label for="blank-answer">Your answer</label>
+              <div class="blank-input-row">
+                <input id="blank-answer" name="answer" type="text" autocomplete="off" required>
+                <button class="primary-button" id="check-blank" type="submit">Check answer <span aria-hidden="true">→</span></button>
+              </div>
+            </form>
+            <div class="game-explanation" id="blanks-explanation" role="status" aria-live="polite" hidden></div>
+            <div class="game-actions">
+              <button class="primary-button" id="blanks-next" type="button" hidden>Next question <span aria-hidden="true">→</span></button>
+              <button class="primary-button" id="blanks-restart" type="button" hidden>Play again <span aria-hidden="true">↻</span></button>
+            </div>
+            <div class="game-finish" id="blanks-finish" hidden></div>
+          </section>
+        </div>
+      </section>
+
       <section class="sample-callout page-width" aria-label="Sample study guide">
         <div class="sample-icon" aria-hidden="true">⌘</div>
         <div>
@@ -125,6 +296,40 @@
         <a class="secondary-button sample-link" href="sample-study-guide.html">Open sample guide <span aria-hidden="true">↗</span></a>
       </section>
     </main>
+
+<!-- FAQ: Study Buddy questions and answers -->
+<section class="blk-faq-section page-width" id="faq">
+    <span class="eyebrow">NEED A LITTLE HELP?</span>
+    <h2>Frequently asked questions</h2>
+    <p>Everything you need to know about your study space.</p>
+
+    <div class="blk-faq">
+        <details>
+            <summary>What is Study Buddy?</summary>
+            <p>Study Buddy is a personal study space designed to help you organize class materials, practice for exams, and learn through interactive activities.</p>
+        </details>
+
+        <details>
+            <summary>Can I practice for exams?</summary>
+            <p>Yes! You can take practice exams, answer multiple-choice and true-or-false questions, and review your results.</p>
+        </details>
+
+        <details>
+            <summary>What study games are available?</summary>
+            <p>Study Buddy includes matching, trivia, and fill-in-the-blank activities to help reinforce what you learn.</p>
+        </details>
+
+        <details>
+            <summary>Can I save my class notes?</summary>
+            <p>Yes! You can save your notes in your browser and return to them when you use the same browser.</p>
+        </details>
+
+        <details>
+            <summary>Does Study Buddy require an account?</summary>
+            <p>No account is required to use the current study tools.</p>
+        </details>
+    </div>
+</section>
 
     <footer class="site-footer page-width">
       <a class="brand footer-brand" href="#home"><span class="brand-mark" aria-hidden="true">✦</span><span>study buddy</span></a>
@@ -150,8 +355,9 @@
       <div class="eyebrow">STUDY TOOL PREVIEW</div>
       <h2 id="feature-dialog-title">Coming up next</h2>
       <p id="feature-dialog-description"></p>
-      <p class="feature-dialog-note">This first version sets up the Study Buddy dashboard. Interactive learning activities and secure AI connections can be added in the next phase.</p>
+      <p class="feature-dialog-note">AI tutoring is a preview only. A secure backend connection is needed before it can answer questions using an AI service.</p>
       <button class="upload-button" id="close-feature" type="button">Got it</button>
     </dialog>
   </body>
 </html>
+  

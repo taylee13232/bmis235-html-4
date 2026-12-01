@@ -6,6 +6,16 @@ A no-build static website built with HTML, CSS, and JavaScript. The website is o
 
 Open `public/index.html` in a browser, or serve the `public/` directory with a local static file server. No package installation or build step is required.
 
+## Practice exams
+
+The Practice Exams feature runs in the browser and does not send study material to an AI service. Students can use pasted notes or uploaded `.txt`/`.html` files for simple exact-wording checks, or take the built-in HTML sample exam for concept questions. PDF and Word files can be selected as study material, but their text is not extracted in this version. Note-based checks are intentionally limited and are not a substitute for AI-generated questions that test understanding.
+
+To generate reliable concept questions from arbitrary notes, connect a secure backend endpoint to an AI provider and keep its API key in an encrypted Cloudflare secret. PDF/Word support would also require server-side document text extraction. Do not put provider keys in browser JavaScript.
+
+## Interactive learning games
+
+The browser-only games include a term-and-definition matching round, multiple-choice HTML trivia with explanations and points, and HTML fill-in-the-blank questions with answer checking and restart controls. Questions and terms are based on the built-in sample HTML study guide. The games continue to use that sample content even when a student has added personal study material; the page identifies this clearly and does not claim to read or use those notes. No AI service is connected.
+
 ## Deploy with Cloudflare Pages and GitHub
 
 1. In the Cloudflare dashboard, go to **Workers & Pages** and create a **Pages** application using **Connect to Git**.
